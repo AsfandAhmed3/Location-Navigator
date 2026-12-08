@@ -4,6 +4,17 @@
   "outputDirectory": "frontend/dist",
   "rewrites": [
     {
+      "source": "/track/:uniqueId",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|TelegramBot|Discordbot|Twitterbot|Slackbot|LinkedInBot|vkShare|Applebot).*"
+        }
+      ],
+      "destination": "/api/index.js?__og_track=:uniqueId"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/index.js"
     },

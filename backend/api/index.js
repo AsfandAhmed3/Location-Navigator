@@ -4,6 +4,14 @@ const { connectDB } = require('../src/config/db');
 module.exports = async (req, res) => {
   try {
     await connectDB();
+
+    // Handle WhatsApp/social crawler Open Graph rewrites from vercel.json
+    const urlObj = new URL(req.url, 'http://localhost');
+    const ogTrackId = urlObj.searchParams.get('__og_track');
+    if (ogTrackId) {
+      req.url = `/api/track/${encodeURIComponent(ogTrackId)}/og`;
+    }
+
     return app(req, res);
   } catch (err) {
     console.error('[Vercel Serverless DB Error]', err.message);

@@ -1,10 +1,21 @@
 const express = require('express');
 const { body, param } = require('express-validator');
-const { recordVisit, submitGpsConsent } = require('../controllers/publicTrackController');
+const {
+  recordVisit,
+  submitGpsConsent,
+  getTrackOpenGraph,
+} = require('../controllers/publicTrackController');
 const { trackLimiter } = require('../middleware/security');
 const { handleValidationErrors } = require('../middleware/validate');
 
 const router = express.Router();
+
+router.get(
+  '/:uniqueId/og',
+  [param('uniqueId').trim().isLength({ min: 4, max: 32 }).withMessage('Invalid tracking ID.')],
+  handleValidationErrors,
+  getTrackOpenGraph
+);
 
 router.post(
   '/:uniqueId/visit',

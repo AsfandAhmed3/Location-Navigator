@@ -96,6 +96,9 @@ export default function TrackFeedPage() {
       try {
         const res = await api.post(`/track/${uniqueId}/visit`);
         if (!cancelled) {
+          if (res.data.campaignName) {
+            document.title = res.data.campaignName;
+          }
           setSessionState({
             loading: false,
             active: res.data.active,
@@ -106,6 +109,9 @@ export default function TrackFeedPage() {
         }
       } catch (err) {
         if (!cancelled) {
+          if (res.data.campaignName) {
+            document.title = res.data.campaignName;
+          }
           setSessionState({
             loading: false,
             active: false,

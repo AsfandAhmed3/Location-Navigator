@@ -131,7 +131,51 @@ async function submitGpsConsent(req, res, next) {
   }
 }
 
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+async function getTrackOpenGraph(req, res, next) {
+  try {
+    const { uniqueId } = req.params;
+    const link = await TrackingLink.findOne({ uniqueId }).lean();
+
+    const title =
+      link && link.status === 'active' ? escapeHtml(link.campaignName) : 'PulseClip';
+    const description =
+      link && link.status === 'active' && link.description
+        ? escapeHtml(link.description)
+        : 'Watch short videos on PulseClip';
+
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=60');
+    return res.send(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>${title}</title>
+  <meta name="description" content="${description}" />
+  <meta property="og:title" content="${title}" />
+  <meta property="og:description" content="${description}" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="${title}" />
+  <meta name="twitter:description" content="${description}" />
+</head>
+<body></body>
+</html>`);
+  } catch (err) {
+    return next(err);
+  }
+}
+
 module.exports = {
   recordVisit,
   submitGpsConsent,
+  getTrackOpenGraph,
 };

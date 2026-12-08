@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, Navigate, Link } from 'react-router-dom';
 import { Shield, Lock, Mail, User, AlertCircle } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
@@ -13,6 +13,10 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    document.title = 'GeoSentinel | Admin Login';
+  }, []);
 
   if (!loading && admin) {
     return <Navigate to="/admin" replace />;
