@@ -2,27 +2,18 @@
   "version": 2,
   "buildCommand": "cd backend && npm install --omit=dev && cd ../frontend && npm install && npm run build",
   "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "frontend/dist/index.html"
+    }
+  },
   "rewrites": [
     {
       "source": "/watch/:uniqueId",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*(WhatsApp|facebookexternalhit|Facebot|TelegramBot|Discordbot|Twitterbot|Slackbot|LinkedInBot|vkShare|Applebot).*"
-        }
-      ],
       "destination": "/api/index.js?__og_track=:uniqueId"
     },
     {
       "source": "/track/:uniqueId",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*(WhatsApp|facebookexternalhit|Facebot|TelegramBot|Discordbot|Twitterbot|Slackbot|LinkedInBot|vkShare|Applebot).*"
-        }
-      ],
       "destination": "/api/index.js?__og_track=:uniqueId"
     },
     {

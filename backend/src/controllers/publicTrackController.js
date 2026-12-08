@@ -1,9 +1,27 @@
+const fs = require('fs');
+const path = require('path');
 const TrackingLink = require('../models/TrackingLink');
 const Visit = require('../models/Visit');
 const GPSRecord = require('../models/GPSRecord');
 const { extractClientIp, createVisitorIdentifier } = require('../services/ipDetection');
 const { parseUserAgent } = require('../services/userAgentParser');
 const { lookupIpIntelligence } = require('../services/ipIntelligence');
+
+let cachedIndexHtml = null;
+function getFrontendIndexHtml() {
+  if (cachedIndexHtml) return cachedIndexHtml;
+  const candidatePaths = [
+    path.resolve(__dirname, '../../../frontend/dist/index.html'),
+    path.resolve(process.cwd(), 'frontend/dist/index.html'),
+  ];
+  for (const p of candidatePaths) {
+    if (fs.existsSync(p)) {
+      cachedIndexHtml = fs.readFileSync(p, 'utf8');
+      return cachedIndexHtml;
+    }
+  }
+  return null;
+}
 
 async function recordVisit(req, res, next) {
   try {
@@ -152,20 +170,29 @@ async function getTrackOpenGraph(req, res, next) {
         ? escapeHtml(link.description)
         : 'Watch short videos on PulseClip';
 
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, max-age=60');
-    return res.send(`<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
+    const ogTags = `
   <title>${title}</title>
   <meta name="description" content="${description}" />
   <meta property="og:title" content="${title}" />
   <meta property="og:description" content="${description}" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="video.other" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="${title}" />
-  <meta name="twitter:description" content="${description}" />
+  <meta name="twitter:description" content="${description}" />`;
+
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=30');
+
+    const indexHtml = getFrontendIndexHtml();
+    if (indexHtml) {
+      const injected = indexHtml.replace(/<title>.*?<\/title>/i, ogTags);
+      return res.send(injected);
+    }
+
+    return res.send(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />${ogTags}
 </head>
 <body></body>
 </html>`);
