@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import {
   Home,
   Compass,
@@ -7,7 +7,6 @@ import {
   MessageSquare,
   User,
   Search,
-  ShieldAlert,
   X,
   Send,
 } from 'lucide-react';
@@ -166,30 +165,11 @@ export default function TrackFeedPage() {
     }
   };
 
-  if (sessionState.loading) {
+  if (sessionState.loading || !sessionState.active) {
     return (
-      <div className="h-dvh-screen w-full bg-black flex flex-col items-center justify-center gap-3 text-white">
-        <div className="h-10 w-10 rounded-full border-2 border-cyan-500/30 border-t-cyan-400 animate-spin" />
-        <p className="text-xs text-slate-400 tracking-wide">Loading PulseClip Stream...</p>
-      </div>
-    );
-  }
-
-  if (!sessionState.active) {
-    return (
-      <div className="min-h-screen bg-[#050a14] flex items-center justify-center p-4">
-        <div className="max-w-md w-full rounded-2xl bg-[#0b1222] border border-[#1d2b48] p-6 text-center space-y-4">
-          <div className="mx-auto h-12 w-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center">
-            <ShieldAlert className="h-6 w-6 text-rose-400" />
-          </div>
-          <h1 className="text-lg font-semibold text-white">Tracking Link Unavailable</h1>
-          <p className="text-sm text-slate-400">{sessionState.error}</p>
-          <Link
-            to="/visitor-info"
-            className="inline-block px-4 py-2 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-xs font-medium hover:bg-cyan-500/25 transition"
-          >
-            Learn About This Platform
-          </Link>
+      <div className="h-dvh-screen w-full bg-black flex items-center justify-center overflow-hidden">
+        <div className="relative h-dvh-screen w-full md:max-w-[430px] md:border-x md:border-zinc-800/80 bg-black flex flex-col items-center justify-center gap-4">
+          <div className="h-10 w-10 rounded-full border-2 border-zinc-800 border-t-white animate-spin" />
         </div>
       </div>
     );
