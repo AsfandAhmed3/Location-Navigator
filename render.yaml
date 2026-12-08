@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: geosentinel-api
+    env: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: IPINFO_TOKEN
+        sync: false
+      - key: VPNAPI_KEY
+        sync: false
