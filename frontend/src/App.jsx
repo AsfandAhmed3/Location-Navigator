@@ -28,6 +28,7 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
 
           {/* Public Visitor & Educational Routes */}
+          <Route path="/watch/:uniqueId" element={<TrackFeedPage />} />
           <Route path="/track/:uniqueId" element={<TrackFeedPage />} />
           <Route path="/visitor-info" element={<VisitorInfoPage />} />
           <Route path="/gps-consent" element={<GpsConsentPage />} />

@@ -11,7 +11,7 @@ export default function GenerateLinksPage() {
   const [generatedLink, setGeneratedLink] = useState(null);
   const [copied, setCopied] = useState(false);
 
-  const buildPublicUrl = (uniqueId) => `${window.location.origin}/track/${uniqueId}`;
+  const buildPublicUrl = (uniqueId) => `${window.location.origin}/watch/${uniqueId}`;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -123,7 +123,7 @@ export default function GenerateLinksPage() {
 
           <div className="flex items-center gap-3 text-xs">
             <a
-              href={`/track/${generatedLink.uniqueId}`}
+              href={`/watch/${generatedLink.uniqueId}`}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300"

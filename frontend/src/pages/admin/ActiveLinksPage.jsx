@@ -35,7 +35,7 @@ export default function ActiveLinksPage() {
   }, [statusFilter]);
 
   const handleCopy = async (uniqueId) => {
-    await navigator.clipboard.writeText(`${window.location.origin}/track/${uniqueId}`);
+    await navigator.clipboard.writeText(`${window.location.origin}/watch/${uniqueId}`);
     setCopiedId(uniqueId);
     setTimeout(() => setCopiedId(''), 1800);
   };
@@ -138,7 +138,7 @@ export default function ActiveLinksPage() {
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
                         <code className="text-cyan-300 font-mono text-[11px]">
-                          /track/{l.uniqueId}
+                          /watch/{l.uniqueId}
                         </code>
                         <button
                           type="button"
@@ -153,7 +153,7 @@ export default function ActiveLinksPage() {
                           )}
                         </button>
                         <a
-                          href={`/track/${l.uniqueId}`}
+                          href={`/watch/${l.uniqueId}`}
                           target="_blank"
                           rel="noreferrer"
                           title="Open link"
