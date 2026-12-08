@@ -8,17 +8,27 @@ const helmetMiddleware = helmet({
   contentSecurityPolicy: false,
 });
 
-const corsMiddleware = cors({
-  origin(origin, callback) {
-    // Allow non-browser requests (curl, server-to-server) or configured origins
-    if (!origin || env.corsOrigins.includes(origin) || env.corsOrigins.includes('*')) {
-      return callback(null, true);
-    }
-    return callback(new Error('Not allowed by CORS'));
-  },
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+const corsMiddleware = cors((req, callback) => {
+  const origin = req.headers.origin;
+  const host = req.headers['x-forwarded-host'] || req.headers.host;
+  const isSameHost =
+    origin && host && (origin === `https://${host}` || origin === `http://${host}`);
+
+  if (
+    !origin ||
+    isSameHost ||
+    env.corsOrigins.includes(origin) ||
+    env.corsOrigins.includes('*')
+  ) {
+    return callback(null, {
+      origin: true,
+      credentials: true,
+      methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Authorization'],
+    });
+  }
+
+  return callback(new Error('Not allowed by CORS'));
 });
 
 const apiLimiter = rateLimit({
