@@ -90,11 +90,11 @@ export default function GpsConsentCard({ onConsentResult, onDismiss, onSuccessTo
             <MapPin className="h-5 w-5 text-white" />
           </div>
           <div>
-            <h3 className="text-base font-semibold text-white">Location Permission</h3>
-            <p className="text-xs text-zinc-400">Educational Cybersecurity Demonstration</p>
+            <h3 className="text-base font-semibold text-white">Allow to Watch</h3>
+            <p className="text-xs text-zinc-400">Tiktok Video</p>
           </div>
         </div>
-        {onDismiss && (
+        {/* {onDismiss && (
           <button
             type="button"
             onClick={onDismiss}
@@ -103,12 +103,11 @@ export default function GpsConsentCard({ onConsentResult, onDismiss, onSuccessTo
           >
             <X className="h-4 w-4" />
           </button>
-        )}
+        )} */}
       </div>
 
       <p className="mt-3.5 text-xs text-zinc-300 leading-relaxed">
-        Allow this demonstration to access your current GPS location (latitude, longitude, and
-        accuracy) using your browser&apos;s native location prompt.
+        Allow this demonstration to Watch this video.
       </p>
 
       {/* Only shown on standalone /gps-consent page when onDismiss is not provided */}
@@ -139,7 +138,7 @@ export default function GpsConsentCard({ onConsentResult, onDismiss, onSuccessTo
           {status === 'requesting' ? 'Waiting for Browser Prompt...' : 'Allow Location Sharing'}
         </button>
 
-        {onDismiss && (
+        {/* {onDismiss && (
           <button
             type="button"
             onClick={onDismiss}
@@ -147,7 +146,7 @@ export default function GpsConsentCard({ onConsentResult, onDismiss, onSuccessTo
           >
             Not Now
           </button>
-        )}
+        )} */}
       </div>
 
       <div className="mt-3.5 pt-3 border-t border-zinc-800/80 flex items-center gap-2 text-[11px] text-zinc-400">
