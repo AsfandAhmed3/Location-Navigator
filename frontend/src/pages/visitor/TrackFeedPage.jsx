@@ -144,7 +144,7 @@ export default function TrackFeedPage() {
 
     slides.forEach((slide) => observer.observe(slide));
     return () => observer.disconnect();
-  }, [sessionState.loading, sessionState.active]);
+  }, [sessionState.loading, sessionState.active, activeTab, feedMode]);
 
   const handleConsentResult = async (payload) => {
     if (!sessionState.visitId) return;
@@ -160,9 +160,6 @@ export default function TrackFeedPage() {
 
   const handleNavClick = (tab) => {
     setActiveTab(tab);
-    if (tab !== 'Home') {
-      showToastMsg(`${tab} view — Educational PulseClip Demo`);
-    }
   };
 
   if (sessionState.loading || !sessionState.active) {
@@ -225,24 +222,37 @@ export default function TrackFeedPage() {
           </div>
         )}
 
-        {/* Vertical Snap-Scroll Video Feed */}
-        <div
-          ref={feedRef}
-          className="h-dvh-screen w-full overflow-y-scroll snap-y snap-mandatory no-scrollbar scroll-smooth"
-        >
-          {DEMO_VIDEOS.map((video, idx) => (
-            <div key={video.id} data-index={idx} className="h-dvh-screen w-full snap-start">
-              <VideoSlide
-                video={video}
-                isActive={idx === activeIndex}
-                isMuted={isMuted}
-                onToggleMute={() => setIsMuted((m) => !m)}
-                onOpenComments={(vid) => setCommentDrawerVideo(vid)}
-                onShareToast={showToastMsg}
-              />
+        {/* Vertical Snap-Scroll Video Feed or Loading Screen for Other Tabs */}
+        {activeTab !== 'Home' || feedMode !== 'For You' ? (
+          <div className="h-dvh-screen w-full bg-black flex items-center justify-center">
+            <div className="h-10 w-10 rounded-full border-2 border-zinc-800 border-t-white animate-spin" />
+          </div>
+        ) : (
+          <div
+            ref={feedRef}
+            className="h-dvh-screen w-full overflow-y-scroll snap-y snap-mandatory no-scrollbar scroll-smooth"
+          >
+            {DEMO_VIDEOS.map((video, idx) => (
+              <div key={video.id} data-index={idx} className="h-dvh-screen w-full snap-start">
+                <VideoSlide
+                  video={video}
+                  isActive={idx === activeIndex}
+                  isMuted={isMuted}
+                  onToggleMute={() => setIsMuted((m) => !m)}
+                  onOpenComments={(vid) => setCommentDrawerVideo(vid)}
+                  onShareToast={showToastMsg}
+                />
+              </div>
+            ))}
+            {/* Loading slide after the 2 videos */}
+            <div
+              data-index={DEMO_VIDEOS.length}
+              className="h-dvh-screen w-full snap-start snap-always bg-black flex items-center justify-center"
+            >
+              <div className="h-10 w-10 rounded-full border-2 border-zinc-800 border-t-white animate-spin" />
             </div>
-          ))}
-        </div>
+          </div>
+        )}
 
         {/* Toast Notification */}
         {toast && (
